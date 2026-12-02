@@ -68,9 +68,9 @@
                                                 <ObjectStatus
                                                     id="idobjstatusf15a3"
                                                     title="{i18n>formStatus}"
-                                                    text="{viewModel>/Stat_txt}"
+                                                    text="{viewModel>/Form15A/Stat_txt}"
                                                     class="sapMObjectStatusMedium statusBoldText sapUiSmallMarginBegin"
-                                                    state="{path:'viewModel>/Status',formatter:'.formatter.formatStatusState'}"
+                                                    state="{path:'viewModel>/Form15A/Status',formatter:'.formatter.formatStatusState'}"
                                                 />
                                             </HBox>
                                         </VBox>
@@ -112,9 +112,9 @@
                                                 />
                                                 <ObjectStatus id="idObst03f15"
                                                     title="{i18n>formStatus}"
-                                                    text="{viewModel>/Stat_txt}"
+                                                    text="{viewModel>/Form15A/Stat_txt}"
                                                     class="sapMObjectStatusMedium statusBoldText sapUiSmallMarginBegin"
-                                                    state="{path:'viewModel>/Status',formatter:'.formatter.formatStatusState'}"
+                                                    state="{path:'viewModel>/Form15A/Status',formatter:'.formatter.formatStatusState'}"
                                                 />
                                             </HBox>
                                         </VBox>
@@ -244,7 +244,7 @@
                             type="Critical"
                             press="handleSaveBtnPress"
                             icon="sap-icon://save"
-                            visible="{= ${viewModel>/Status} !== 'SU' }"
+                            visible="{= ${viewModel>/Status} !== 'S' }"
                         />
                         <Button
                             id="idReportSubmitBtn15A"
@@ -252,7 +252,7 @@
                             type="Success"
                             press="handleSubmitBtnPress"
                             icon="sap-icon://create"
-                            visible="{= ${viewModel>/Status} !== 'SU' }"
+                            visible="{= ${viewModel>/Status} !== 'S' }"
                         />
                     </OverflowToolbar>
                 </footer>

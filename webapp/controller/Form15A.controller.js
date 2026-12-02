@@ -53,7 +53,7 @@ sap.ui.define([
 
 				this.getAttachments();
 
-				oViewModel.setProperty("/canEdit", sStatus !== "SU");
+				oViewModel.setProperty("/canEdit", sStatus !== "S");
 
 				if (sStatus === "N") {
 					this._loadInitialForm15AData();
@@ -246,7 +246,7 @@ sap.ui.define([
 				const oModel = this.getModel();
 				const oResourceBundle = this.getResourceBundle();
 				// for submit
-				const aPayload = this.getPayload("SU");
+				const aPayload = this.getPayload("S");
 
 				messenger.confirm(oResourceBundle.getText("CONFIRM_TITLE"), this.getText("confirmationMsgSubmit", this._FiscalYear), "Confirm", null, function () {
 

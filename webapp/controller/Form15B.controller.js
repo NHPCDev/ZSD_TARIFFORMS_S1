@@ -51,9 +51,9 @@ sap.ui.define([
 
 				this.getAttachments();
 
-				oViewModel.setProperty("/canEdit", sStatus !== "Submitted");
+				oViewModel.setProperty("/canEdit", sStatus !== "S");
 
-				if (sStatus === "NEW") {
+				if (sStatus === "N") {
 					this._loadInitialForm15BData();
 				} else {
 					this._loadSavedForm15BData();
@@ -105,6 +105,7 @@ sap.ui.define([
 							Generating_Station: oHeader.Generating_Station,
 							Installed_Capacity: oHeader.Installed_Capacity,
 							Status: oHeader.Status,
+							Stat_txt: oHeader.Stat_txt,
 							Remarks: oHeader.Remarks,
 							Items: aItems
 						});
@@ -160,6 +161,7 @@ sap.ui.define([
 							Generating_Station: oHeader.Generating_Station,
 							Installed_Capacity: oHeader.Installed_Capacity,
 							Status: oHeader.Status,
+							Stat_txt: oHeader.Stat_txt,
 							Remarks: oHeader.Remarks,
 							Items: aItems
 						});
@@ -239,7 +241,7 @@ sap.ui.define([
 				const oModel = this.getModel();
 				const oResourceBundle = this.getResourceBundle();
 				// for submit
-				const aPayload = this.getPayload("Submitted");
+				const aPayload = this.getPayload("S");
 
 				messenger.confirm(oResourceBundle.getText("CONFIRM_TITLE"), this.getText("confirmationMsgSubmit", this._FiscalYear), "Confirm", null, function () {
 

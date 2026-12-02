@@ -106,11 +106,7 @@
                     /> -->
                     <ObjectStatus
                         id="idFormStatus"
-                        text="{
-                                path:'viewModel>Status',
-                                formatter: '.formatter.formatStatusText'
-                            }"
-                                   
+                        text="{viewModel>Stat_txt}"
                         class="statusBoldText"
                         state="{
                                 path:'viewModel>Status',

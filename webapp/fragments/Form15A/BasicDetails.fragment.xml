@@ -63,11 +63,16 @@
                 />
                 <Input
                     id="formStatusInputBase15A"
+                    value="{viewModel>/Form15A/Stat_txt}"
+                    editable="false"
+                />
+                <!-- <Input
+                    id="formStatusInputBase15A"
                     value="{
                             path:'viewModel>/Form15A/Status',
                             formatter:'.formatter.formatStatusText' }"
                     editable="false"
-                />
+                /> -->
 
             </f:content>
         </f:SimpleForm>

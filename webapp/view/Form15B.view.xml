@@ -54,16 +54,16 @@
                                                 <ObjectStatus
                                                     id="idObjStatusf15B02ex"
                                                     title="{i18n>status}"
-                                                    text="{viewModel>/Header/Status}"
+                                                    text="{viewModel>/Header/Stat_txt}"
                                                     class="sapMObjectStatusMedium statusBoldText sapUiSmallMarginBegin"
                                                     state="{path:'viewModel>/Header/Status',formatter:'.formatter.formatStatusState'}"
                                                 />
                                                 <ObjectStatus
                                                     id="idObjStatusf15B03ex"
                                                     title="{i18n>formStatus}"
-                                                    text="{viewModel>/Status}"
+                                                    text="{viewModel>/Form15B/Stat_txt}"
                                                     class="sapMObjectStatusMedium statusBoldText sapUiSmallMarginBegin"
-                                                    state="{path:'viewModel>/Status',formatter:'.formatter.formatStatusState'}"
+                                                    state="{path:'viewModel>/Form15B/Status',formatter:'.formatter.formatStatusState'}"
                                                 />
                                             </HBox>
                                         </VBox>
@@ -101,16 +101,16 @@
                                                 <ObjectStatus
                                                     id="idObjStatusf15B02"
                                                     title="{i18n>status}"
-                                                    text="{viewModel>/Header/Status}"
+                                                    text="{viewModel>/Header/Stat_txt}"
                                                     class="sapMObjectStatusMedium statusBoldText sapUiSmallMarginBegin"
                                                     state="{path:'viewModel>/Header/Status',formatter:'.formatter.formatStatusState'}"
                                                 />
                                                 <ObjectStatus
                                                     id="idObjStatusf15B03"
                                                     title="{i18n>formStatus}"
-                                                    text="{viewModel>/Status}"
+                                                    text="{viewModel>/Form15B/Stat_txt}"
                                                     class="sapMObjectStatusMedium statusBoldText sapUiSmallMarginBegin"
-                                                    state="{path:'viewModel>/Status',formatter:'.formatter.formatStatusState'}"
+                                                    state="{path:'viewModel>/Form15B/Status',formatter:'.formatter.formatStatusState'}"
                                                 />
                                             </HBox>
                                         </VBox>
@@ -123,7 +123,7 @@
                                         icon="sap-icon://pdf-reader"
                                         type="Attention"
                                         press="onDownloadAdobeForm"
-                                        visible="{= ${viewModel>/Status} !== 'NEW' }"
+                                        visible="{= ${viewModel>/Status} !== 'N' }"
                                     />
                                 </uxap:actions>
                             </uxap:ObjectPageDynamicHeaderTitle>
@@ -206,28 +206,28 @@
                             </uxap:ObjectPageSection>
 
                             <!-- Attachments Section -->
-                            <uxap:ObjectPageSection
-                                id="idReportObjectPageSectionAttachments15B"
-                                title="{i18n>attachments}"
-                                titleUppercase="false"
-                            >
-                                <uxap:subSections>
-                                    <uxap:ObjectPageSubSection
-                                        id="idReportObjectPageSubSectionAttachments15B"
-                                    >
-                                        <uxap:blocks>
-                                            <VBox
-                                                id="idReportObjectPageSubSectionAttachmentsVBox15B"
-                                            >
-                                                <core:Fragment
-                                                    fragmentName="com.nhpc.zsdtarifformss1.fragments.Attachments"
-                                                    type="XML"
-                                                />
-                                            </VBox>
-                                        </uxap:blocks>
-                                    </uxap:ObjectPageSubSection>
-                                </uxap:subSections>
-                            </uxap:ObjectPageSection>
+                                <uxap:ObjectPageSection
+                                    id="idReportObjectPageSectionAttachments15B"
+                                    title="{i18n>attachments}"
+                                    titleUppercase="false"
+                                >
+                                    <uxap:subSections>
+                                        <uxap:ObjectPageSubSection
+                                            id="idReportObjectPageSubSectionAttachments15B"
+                                        >
+                                            <uxap:blocks>
+                                                <VBox
+                                                    id="idReportObjectPageSubSectionAttachmentsVBox15B"
+                                                >
+                                                    <core:Fragment
+                                                        fragmentName="com.nhpc.zsdtarifformss1.fragments.Attachments"
+                                                        type="XML"
+                                                    />
+                                                </VBox>
+                                            </uxap:blocks>
+                                        </uxap:ObjectPageSubSection>
+                                    </uxap:subSections>
+                                </uxap:ObjectPageSection>
                         </uxap:sections>
                     </uxap:ObjectPageLayout>
                 </content>
@@ -240,7 +240,7 @@
                             type="Critical"
                             press="handleSaveBtnPress"
                             icon="sap-icon://save"
-                            visible="{= ${viewModel>/Status} !== 'Submitted' }"
+                            visible="{= ${viewModel>/Status} !== 'S' }"
                         />
                         <Button
                             id="idReportSubmitBtn15B"
@@ -248,7 +248,7 @@
                             type="Success"
                             press="handleSubmitBtnPress"
                             icon="sap-icon://create"
-                            visible="{= ${viewModel>/Status} !== 'Submitted' }"
+                            visible="{= ${viewModel>/Status} !== 'S' }"
                         />
                     </OverflowToolbar>
                 </footer>

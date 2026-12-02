@@ -49,9 +49,9 @@ sap.ui.define([
 
 				this.getAttachments();
 
-				oViewModel.setProperty("/canEdit", sStatus !== "Submitted");
+				oViewModel.setProperty("/canEdit", sStatus !== "S");
 
-				if (sStatus === "NEW") {
+				if (sStatus === "N") {
 					this._loadInitialForm2Data();
 				} else {
 					this._loadSavedForm2Data();
@@ -121,6 +121,8 @@ sap.ui.define([
 							Generating_Station: oHeader.Generating_Station,
 							Plant: oHeader.Plant,
 							Status: oHeader.Status,
+							Stat_txt: oHeader.Stat_txt,
+							Stat_txt: oHeader.Stat_txt,
 							Text: oHeader.Text || "",
 							Flag: oHeader.Flag,
 							Items: aItems
@@ -201,6 +203,7 @@ sap.ui.define([
 							Generating_Station: oHeader.Generating_Station,
 							Plant: oHeader.Plant,
 							Status: oHeader.Status,
+							Stat_txt: oHeader.Stat_txt,
 							Text: oHeader.Text || "",
 							Flag: oHeader.Flag,
 							Items: aItems
@@ -267,7 +270,7 @@ sap.ui.define([
 				var oModel = this.getModel();
 				var oResourceBundle = this.getResourceBundle();
 
-				var aPayload = this.getPayload("Draft");
+				var aPayload = this.getPayload("D");
 
 				messenger.confirm(oResourceBundle.getText("CONFIRM_TITLE"), this.getText("confirmationMsgDraftF2", this._FiscalYear), "Confirm", null, function () {
 
@@ -301,7 +304,7 @@ sap.ui.define([
 				var oModel = this.getModel();
 				var oResourceBundle = this.getResourceBundle();
 
-				var aPayload = this.getPayload("Submitted");
+				var aPayload = this.getPayload("S");
 
 				messenger.confirm(oResourceBundle.getText("CONFIRM_TITLE"), this.getText("confirmationMsgSubmitF2", this._FiscalYear), "Confirm", null, function () {
 					BusyIndicator.show(0);
