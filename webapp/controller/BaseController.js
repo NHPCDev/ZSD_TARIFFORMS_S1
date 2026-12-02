@@ -475,7 +475,7 @@ sap.ui.define([
                 console.log("Adobe Form URL:", sUrl);
 
                 this._oAdobePdfViewer.setSource(sUrl);
-                this._oAdobePdfViewer.setTitle("Adobe Form");
+                this._oAdobePdfViewer.setTitle("Form " + oParams.Formid);
                 this._oAdobePdfViewer.open();
             },
 

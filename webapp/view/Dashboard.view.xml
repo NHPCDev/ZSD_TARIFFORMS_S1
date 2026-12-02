@@ -249,8 +249,16 @@
                                     text="{Version}"
                                 />
 
-                                <!-- <ObjectIdentifier id="idcellValComp11" title="{AuthorizedBy}" text="{AuthorizedByPernr}" /> -->
                                 <ObjectStatus
+                                    id="idcellValComp12"
+                                    text="{Stat_txt}"
+                                    class="statusBoldText"
+                                    state="{
+                                        path:'Status',
+                                        formatter: '.formatter.formatStatusState'
+                                    }"
+                                />
+                                <!-- <ObjectStatus
                                     id="idcellValComp12"
                                     text="{
                                         path:'Status',
@@ -261,7 +269,7 @@
                                         path:'Status',
                                         formatter: '.formatter.formatStatusState'
                                     }"
-                                />
+                                /> -->
                             </cells>
                         </ColumnListItem>
                     </items>

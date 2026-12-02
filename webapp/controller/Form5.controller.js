@@ -30,6 +30,8 @@ sap.ui.define([
 			oViewModel.setProperty("/Status", sStatus);
 			let sTariffID = oArgs.tariffId;
 			let sFormID = oArgs.formId;
+			const sSelectedYear = oArgs.Fisical_Year;
+			this._FiscalYear = sSelectedYear;
 			this._TariffID = sTariffID;
 			this._FormID = sFormID;
 			let sTariffPeriod = oViewModel.getProperty("/Header/Tariff_Period");
@@ -299,6 +301,11 @@ sap.ui.define([
 		getPayload: function (sStatus) {
 			const oViewModel = this.getModel("viewModel");
 			const aForm5Data = oViewModel.getProperty("/catalog/Form5") || [];
+			// added by rudra-------------
+			const sGenerating_Station = oViewModel.getProperty("/Header/Generating_Station");
+			const sCompany = oViewModel.getProperty("/Header/Company");
+			const sPlant = oViewModel.getProperty("/Header/Plant");
+			//---------------------
 			const sFiscalYear = this._FiscalYear;
 			const sTariffID = this._TariffID;
 			const aParents = [];
@@ -325,7 +332,10 @@ sap.ui.define([
 				Status: sStatus,
 				Form_id: "5",
 				Form5head_item: aParents,
-				Total: oViewModel.getProperty("/Form5Total")
+				Total: oViewModel.getProperty("/Form5Total"),
+				Generating_Station: sGenerating_Station,
+				Company: sCompany,
+				Plant: sPlant
 			};
 		},
 		validateItems: function () {
@@ -399,7 +409,7 @@ sap.ui.define([
 			return true;
 		},
 
-				// added for attachment handling
+		// added for attachment handling
 		fileUploadwithTable: function () {
 			let oViewModel = this.getModel("viewModel");
 			let sTariffPeriod = oViewModel.getProperty("/Header/Tariff_Period");
@@ -708,7 +718,7 @@ sap.ui.define([
 				sFileName = oViewModel.getProperty(sPath + "/Filename"),
 				sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 
-			var sMessage = oResourceBundle.getText("removeDocumentWarningMsg",[objectAtt.Filename]);
+			var sMessage = oResourceBundle.getText("removeDocumentWarningMsg", [objectAtt.Filename]);
 
 			messenger.confirm(sTitle, sMessage, "Confirm", null, function () {
 				this.deleteAttachment(objectAtt);
@@ -773,7 +783,7 @@ sap.ui.define([
 				sFileName = oViewModel.getProperty(sPath + "/Filename"),
 				sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 
-			var sMessage = oResourceBundle.getText("removeDocumentWarningMsg",[sFileName]);
+			var sMessage = oResourceBundle.getText("removeDocumentWarningMsg", [sFileName]);
 
 			messenger.confirm(sTitle, sMessage, "Confirm", null, function () {
 
@@ -825,6 +835,23 @@ sap.ui.define([
 			const sPath = oContext.getPath();
 			oViewModel.setProperty(sPath + "/_ValueState", "None");
 			oViewModel.setProperty(sPath + "/_ValueStateText", "");
+		},
+		onDownloadAdobeForm: function () {
+
+			this.openAdobeForm({
+				Formid: this._FormID,
+				dateh: "",
+				location: "",
+				flagyn: "",
+				date: "",
+				srno: "",
+				reqno: "",
+				Fisical_Year: this._FiscalYear,
+				Plant: this.getModel("viewModel").getProperty("/Header/Plant"),
+				Tarrif_id: this._TariffID,
+				Filename: ""
+			});
+
 		},
 	});
 });                                                                                                                                                   

@@ -68,7 +68,6 @@ sap.ui.define([
                 formId: sFormId,
                 Fisical_Year: sFisicalYear,
                 Status: sStatus            });
-            MessageToast.show("Form Details Pressed for Tariff ID: " + sTariffId + ", Form ID: " + sFormId);
         },
 
        
@@ -105,7 +104,8 @@ sap.ui.define([
                     console.log("Tariff Forms:", aForms);
 
                     // Editable only when status is NOT Submitted
-                    oViewModel.setProperty("/editable", oHeader.Status !== "Submitted");
+                    // oViewModel.setProperty("/editable", oHeader.Status !== "Submitted");
+                    oViewModel.setProperty("/editable", oHeader.Status !== "SU");
 
                 }.bind(this),
 

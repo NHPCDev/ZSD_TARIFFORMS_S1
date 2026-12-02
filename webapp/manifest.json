@@ -127,14 +127,14 @@
         },
         {
           "name": "RouteForm3",
-          "pattern": "Form3/{tariffId}/{formId}/{Status}",
+          "pattern": "Form3/{tariffId}/{formId}/{Fisical_Year}/{Status}",
           "target": [
             "TargetForm3"
           ]
         },
         {
           "name": "RouteForm5",
-          "pattern": "Form5/{tariffId}/{formId}/{Status}",
+          "pattern": "Form5/{tariffId}/{formId}/{Fisical_Year}/{Status}",
           "target": [
             "TargetForm5"
           ]

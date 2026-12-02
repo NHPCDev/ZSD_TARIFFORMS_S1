@@ -98,6 +98,7 @@ sap.ui.define([
                     oViewModel.setProperty("/createTariff/tariffPeriod", "");
                     oViewModel.setProperty("/createTariff/tariffStage", "");
                     oViewModel.setProperty("/createTariff/plantStage", "");
+                    oViewModel.setProperty("/createTariff/plant", "");
                     oDialog.open();
 
                 }.bind(this));

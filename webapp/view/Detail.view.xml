@@ -56,6 +56,16 @@
                                     <ObjectStatus
                                         id="idHdtTitleEHdrHboxVboxSt"
                                         title="{i18n>HeaderStatusText}"
+                                        text="{viewModel>/Header/Stat_txt}"
+                                        class="sapMObjectStatusMedium statusBoldText"
+                                        state="{
+                                            path:'viewModel>/Header/Status',
+                                            formatter:'.formatter.formatStatusState'
+                                        }"
+                                    />
+                                    <!-- <ObjectStatus
+                                        id="idHdtTitleEHdrHboxVboxSt"
+                                        title="{i18n>HeaderStatusText}"
                                         text="{
                                             path:'viewModel>/Header/Status',
                                             formatter:'.formatter.formatStatusText'
@@ -65,7 +75,7 @@
                                             path:'viewModel>/Header/Status',
                                             formatter:'.formatter.formatStatusState'
                                         }"
-                                    />
+                                    /> -->
                                 </VBox>
                             </HBox>
                         </uxap:expandedHeading>
@@ -107,10 +117,7 @@
                                     <ObjectStatus
                                         id="idHdtTitleSHdrHboxVboxSt"
                                         title="{i18n>HeaderStatusText}"
-                                        text="{
-                                            path:'viewModel>/Header/Status',
-                                            formatter:'.formatter.formatStatusText'
-                                        }"
+                                        text="{viewModel>/Header/Stat_txt}"
                                         class="sapMObjectStatusMedium statusBoldText"
                                         state="{
                                             path:'viewModel>/Header/Status',

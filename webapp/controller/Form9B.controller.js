@@ -7,7 +7,7 @@ sap.ui.define([
 	"sap/ui/core/BusyIndicator",
 	"sap/ui/export/Spreadsheet",
 	"sap/ui/core/Item",
-], (BaseController, messenger, formatter, Filter, FilterOperator, BusyIndicator, Spreadsheet,Item) => {
+], (BaseController, messenger, formatter, Filter, FilterOperator, BusyIndicator, Spreadsheet, Item) => {
 	"use strict";
 
 	return BaseController.extend("com.nhpc.zsdtarifformss1.controller.Form9B", {
@@ -392,6 +392,12 @@ sap.ui.define([
 		getPayload: function (sStatus) {
 			const oViewModel = this.getModel("viewModel");
 			const aForm9BData = oViewModel.getProperty("/catalog/Form9B") || [];
+			// added by rudra-------------
+			const sGenerating_Station = oViewModel.getProperty("/Header/Generating_Station");
+			const dCod = oViewModel.getProperty("/Header/Cod");
+			const sCompany = oViewModel.getProperty("/Header/Company");
+			const sPlant = oViewModel.getProperty("/Header/Plant");
+			//---------------------
 			const sFiscalYear = this._FiscalYear;
 			const sTariffID = this._TariffID;
 			const aParents = [];
@@ -427,7 +433,11 @@ sap.ui.define([
 				Text: "",
 				Status: sStatus,
 				Form_id: "9B",
-				Form9bheaditem: aParents
+				Form9bheaditem: aParents,
+				Cod: dCod,
+				Generating_Station: sGenerating_Station,
+				Company:sCompany,
+				Plant:sPlant
 			};
 		},
 		validateItems: function () {
@@ -932,7 +942,7 @@ sap.ui.define([
 				sFileName = oViewModel.getProperty(sPath + "/Filename"),
 				sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 
-			var sMessage = oResourceBundle.getText("removeDocumentWarningMsg",[objectAtt.Filename]);
+			var sMessage = oResourceBundle.getText("removeDocumentWarningMsg", [objectAtt.Filename]);
 
 			messenger.confirm(sTitle, sMessage, "Confirm", null, function () {
 				this.deleteAttachment(objectAtt);
@@ -997,7 +1007,7 @@ sap.ui.define([
 				sFileName = oViewModel.getProperty(sPath + "/Filename"),
 				sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 
-			var sMessage = oResourceBundle.getText("removeDocumentWarningMsg",[sFileName]);
+			var sMessage = oResourceBundle.getText("removeDocumentWarningMsg", [sFileName]);
 
 			messenger.confirm(sTitle, sMessage, "Confirm", null, function () {
 
@@ -1211,7 +1221,7 @@ sap.ui.define([
 							Accural_Basis: fnGetValue(oRow, "Accural_Basis"),
 							Discharge_Liabilty: "0.00",
 							Cash_Basis: "",
-							Idc:"",
+							Idc: "",
 							Regulation: fnGetValue(oRow, "Regulation"),
 							Justification: fnGetValue(oRow, "Justification"),
 							Admitted_Cost: ""
@@ -1276,6 +1286,24 @@ sap.ui.define([
 				messenger.error(oResourceBundle.getText("excelUploadError"));
 			};
 			oReader.readAsBinaryString(oFile);
+		},
+
+		onDownloadAdobeForm: function () {
+
+			this.openAdobeForm({
+				Formid: this._FormID,
+				dateh: "",
+				location: "",
+				flagyn: "",
+				date: "",
+				srno: "",
+				reqno: "",
+				Fisical_Year: this._FiscalYear,
+				Plant: this.getModel("viewModel").getProperty("/Header/Plant"),
+				Tarrif_id: this._TariffID,
+				Filename: ""
+			});
+
 		},
 	});
 });

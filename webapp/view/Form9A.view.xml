@@ -105,6 +105,7 @@
                                         icon="sap-icon://pdf-reader"
                                         type="Attention"
                                         press="onDownloadAdobeForm"
+                                        visible="{= ${viewModel>/Status} !== 'NEW' }"
                                     />
                                 </uxap:actions>
                             </uxap:ObjectPageDynamicHeaderTitle>

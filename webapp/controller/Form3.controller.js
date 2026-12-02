@@ -31,6 +31,8 @@ sap.ui.define([
 			oViewModel.setProperty("/Status", sStatus);
 			let sTariffID = oArgs.tariffId;
 			let sFormID = oArgs.formId;
+			const sSelectedYear = oArgs.Fisical_Year;
+			this._FiscalYear = sSelectedYear;
 			this._TariffID = sTariffID;
 			this._FormID = sFormID;
 			var oHeader = oViewModel.getProperty("/Header");
@@ -168,11 +170,13 @@ sap.ui.define([
 		_loadForm3BackendData: function (sTariffStage) {
 			const oModel = this.getModel();
 			const oViewModel = this.getModel("viewModel");
+			const plant = oViewModel.getProperty("/Header/Plant");
+
 			const aFilters = [
 				new Filter(
 					"Plant",
 					FilterOperator.EQ,
-					"1101"
+					plant
 				)
 			];
 			oModel.read("/Form3_HeaderSet", {
@@ -413,6 +417,7 @@ sap.ui.define([
 			aFormDetails.Tarrif_id = oViewModel.getProperty("/Header/Tariff_ID");
 			aFormDetails.Status = sStatus;
 			aFormDetails.Form_id = "3";
+			aFormDetails.Plant = oViewModel.getProperty("/Header/Plant");
 			delete aFormDetails.__metadata;
 			return aFormDetails;
 		},
@@ -920,6 +925,24 @@ sap.ui.define([
 				}
 
 			}.bind(this));
+		},
+
+		onDownloadAdobeForm: function () {
+
+			this.openAdobeForm({
+				Formid: this._FormID,
+				dateh: "",
+				location: "",
+				flagyn: "",
+				date: "",
+				srno: "",
+				reqno: "",
+				Fisical_Year: this._FiscalYear,
+				Plant: this.getModel("viewModel").getProperty("/Header/Plant"),
+				Tarrif_id: this._TariffID,
+				Filename: ""
+			});
+
 		},
 	});
 });                                                                                                                                                   

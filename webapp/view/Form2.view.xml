@@ -116,6 +116,16 @@
                                         </VBox>
                                     </HBox>
                                 </uxap:snappedHeading>
+                                <uxap:actions>
+                                    <Button
+                                        id="idDownloadAdobeForm2"
+                                        text="{i18n>downloadAdobeForm}"
+                                        icon="sap-icon://pdf-reader"
+                                        type="Attention"
+                                        press="onDownloadAdobeForm"
+                                        visible="{= ${viewModel>/Status} !== 'NEW' }"
+                                    />
+                                </uxap:actions>
                             </uxap:ObjectPageDynamicHeaderTitle>
                         </uxap:headerTitle>
                         <uxap:headerContent>
@@ -190,15 +200,20 @@
                                 </uxap:subSections>
                             </uxap:ObjectPageSection> -->
 
-                             <!-- Attachments Section -->
-                            <uxap:ObjectPageSection id="idReportObjectPageSectionAttachmentsF2"
+                            <!-- Attachments Section -->
+                            <uxap:ObjectPageSection
+                                id="idReportObjectPageSectionAttachmentsF2"
                                 title="{i18n>attachments}"
                                 titleUppercase="false"
                             >
                                 <uxap:subSections>
-                                    <uxap:ObjectPageSubSection id="idReportObjectPageSubSectionAttachmentsF2">
+                                    <uxap:ObjectPageSubSection
+                                        id="idReportObjectPageSubSectionAttachmentsF2"
+                                    >
                                         <uxap:blocks>
-                                            <VBox id="idReportObjectPageSubSectionAttachmentsVBoxF2">
+                                            <VBox
+                                                id="idReportObjectPageSubSectionAttachmentsVBoxF2"
+                                            >
                                                 <core:Fragment
                                                     fragmentName="com.nhpc.zsdtarifformss1.fragments.Attachments"
                                                     type="XML"

@@ -75,48 +75,22 @@
         </items>
     </Table>
     <!-- Total  -->
+   
+    <OverflowToolbar id="idoverf15b" width="100%">
+        <ToolbarSpacer id="idtbl15btotal" width="48%" />
 
-    <HBox id="idForm15BTableTotal"
-        width="100%"
-        alignItems="Center"
-        class="sapUiSmallMarginTop sapUiSmallMarginBottom"
-    >
-        <Text id="idForm15BTableTotalLabel"
-            width="25%"
-            text=""
-        />
-        <Text id="idForm15BTableTotalValue"
-            width="25%"
-            text=""
+        <Text id="id15BtotalTxt"
+            text="{i18n>totalDesignEnergy} : {viewModel>/Form15B/TotalDesignEnergy}"
+            class="statusBoldText sapUiSmallMargin"
         />
 
-        <HBox id="idForm15BTableTotalLabel1"
-            width="25%"
-            justifyContent="End"
-            alignItems="Center"
-        >
-            <Text id="idForm15BTableTotalLabel2"
-                text="Total:"
-                wrapping="false"
-                class="sapMTextBold form15BTotal"
-                width="auto"
-                textAlign="End"
-                renderWhitespace="true"
-            />
-        </HBox>
+        <!-- <Input
+            value="{viewModel>/Form15B/TotalMwContinuous}"
+            editable="false"
+            width="12rem"
+            textAlign="Center"
+        /> -->
+    </OverflowToolbar>
 
-        <HBox id="idForm15BTableTotalValue1"
-            width="50%"
-            justifyContent="End"
-            alignItems="Center"
-        >
-            <Input id="idForm15BTableTotalValue2"
-                value="{viewModel>/Form15B/TotalMwContinuous}"
-                editable="false"
-                textAlign="Center"
-                width="100%"
-                class="sapMTextBold form15BTotalInput"
-            />
-        </HBox>
-    </HBox>
+   
 </core:FragmentDefinition>

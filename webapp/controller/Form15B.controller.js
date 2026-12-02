@@ -6,7 +6,7 @@ sap.ui.define([
 	"sap/ui/model/Filter",
 	"sap/ui/model/FilterOperator",
 	"sap/ui/core/Item",
-	 "sap/ui/core/ValueState",
+	"sap/ui/core/ValueState",
 ], function (BaseController, messenger, formatter, BusyIndicator, Filter, FilterOperator, Item, ValueState) {
 	"use strict";
 
@@ -108,7 +108,8 @@ sap.ui.define([
 							Remarks: oHeader.Remarks,
 							Items: aItems
 						});
-						this._calculateTotalMwContinuous();
+						this._calculateTotalDesignEnergy();
+						// this._calculateTotalMwContinuous();
 
 					}.bind(this),
 
@@ -162,7 +163,8 @@ sap.ui.define([
 							Remarks: oHeader.Remarks,
 							Items: aItems
 						});
-						this._calculateTotalMwContinuous();
+						this._calculateTotalDesignEnergy();
+						// this._calculateTotalMwContinuous();
 
 					}.bind(this),
 
@@ -172,29 +174,17 @@ sap.ui.define([
 					}
 				});
 			},
+			_calculateTotalDesignEnergy: function () {
+				var oViewModel = this.getModel("viewModel");
+				var aItems = oViewModel.getProperty("/Form15B/Items") || [];
 
-			// _sortForm15BItems: function (aItems) {
-			// 	var aMonthOrder = [
-			// 		"APRIL", "MAY", "JUNE", "JULY",
-			// 		"AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER",
-			// 		"DECEMBER", "JANUARY", "FEBRUARY", "MARCH"
-			// 	];
+				var fTotalDesignEnergy = aItems.reduce(function (fTotal, oItem) {
+					var fDesignEnergy = parseFloat(oItem.Design_Energy) || 0;
+					return fTotal + fDesignEnergy;
+				}, 0);
 
-			// 	return aItems.sort(function (a, b) {
-			// 		var iMonthA = aMonthOrder.indexOf(
-			// 			String(a.Month || "").toUpperCase()
-			// 		);
-			// 		var iMonthB = aMonthOrder.indexOf(
-			// 			String(b.Month || "").toUpperCase()
-			// 		);
-
-			// 		if (iMonthA !== iMonthB) {
-			// 			return iMonthA - iMonthB;
-			// 		}
-
-			// 		return Number(a.Sequence) - Number(b.Sequence);
-			// 	});
-			// },
+				oViewModel.setProperty("/Form15B/TotalDesignEnergy", fTotalDesignEnergy.toFixed(2));
+			},
 
 			handleSaveBtnPress: function () {
 
@@ -360,19 +350,19 @@ sap.ui.define([
 				return bIsValid;
 			},
 
-			_calculateTotalMwContinuous: function () {
-				var oViewModel = this.getModel("viewModel");
-				var aItems = oViewModel.getProperty("/Form15B/Items") || [];
+			// _calculateTotalMwContinuous: function () {
+			// 	var oViewModel = this.getModel("viewModel");
+			// 	var aItems = oViewModel.getProperty("/Form15B/Items") || [];
 
-				var fTotal = aItems.reduce(function (fSum, oItem) {
-					var sValue = String(oItem.Mw_Continuos || "").trim();
-					var fValue = parseFloat(sValue);
+			// 	var fTotal = aItems.reduce(function (fSum, oItem) {
+			// 		var sValue = String(oItem.Mw_Continuos || "").trim();
+			// 		var fValue = parseFloat(sValue);
 
-					return fSum + (isNaN(fValue) ? 0 : fValue);
-				}, 0);
+			// 		return fSum + (isNaN(fValue) ? 0 : fValue);
+			// 	}, 0);
 
-				oViewModel.setProperty("/Form15B/TotalMwContinuous", fTotal.toFixed(2));
-			},
+			// 	oViewModel.setProperty("/Form15B/TotalMwContinuous", fTotal.toFixed(2));
+			// },
 
 			onInputChangeMwContinuos: function (oEvent) {
 				var oSrc = oEvent.getSource();
@@ -383,7 +373,7 @@ sap.ui.define([
 					oSrc.setValueStateText(null);
 				}
 
-				this._calculateTotalMwContinuous();
+				// this._calculateTotalMwContinuous();
 			},
 
 
@@ -772,6 +762,23 @@ sap.ui.define([
 				}.bind(this));
 			},
 
+			onDownloadAdobeForm: function () {
+
+				this.openAdobeForm({
+					Formid: this._FormID,
+					dateh: "",
+					location: "",
+					flagyn: "",
+					date: "",
+					srno: "",
+					reqno: "",
+					Fisical_Year: this._FiscalYear,
+					Plant: this._Plant,
+					Tarrif_id: this._TariffID,
+					Filename: ""
+				});
+
+			},
 
 
 

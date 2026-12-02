@@ -6,7 +6,7 @@ sap.ui.define([
     "use strict";
 
     return {
-       
+
         formatDate: function (sValue) {
 
             if (!sValue) {
@@ -102,44 +102,62 @@ sap.ui.define([
             }
         },
 
-        formatStatusState: function (sStatus) {
+        // formatStatusState: function (sStatus) {
 
-            if (!sStatus) {
-                return "None";
-            }
+        //     if (!sStatus) {
+        //         return "None";
+        //     }
 
-            switch (sStatus.toUpperCase()) {
+        //     switch (sStatus.toUpperCase()) {
 
-                case "NEW":
-                case "CONFIRM":
-                case "CONFIRMED":
+        //         case "NEW":
+        //         case "CONFIRM":
+        //         case "CONFIRMED":
+        //             return "Information";
+
+        //         case "DRAFT":
+        //         case "D":
+        //         case "PENDING":
+        //             return "Warning";
+
+        //         case "SUBMIT":
+        //         case "SUBMITTED":
+        //         case "APPROVE":
+        //         case "APPROVED":
+        //             return "Success";
+
+        //         case "REJECT":
+        //         case "REJECTED":
+        //             return "Error";
+
+
+        //         case "RETURN":
+        //         case "RETURNED":
+        //             return "Warning";
+
+        //         default:
+        //             return "Information";
+        //     }
+        // },
+        formatStatusState: function (status) {
+            if (status) {
+                if (status === "N" || status === "SU" || status === "S") {
                     return "Information";
+                }
 
-                case "DRAFT":
-                case "D":
-                case "PENDING":
-                    return "Warning";
-
-                case "SUBMIT":
-                case "SUBMITTED":
-                case "APPROVE":
-                case "APPROVED":
-                    return "Success";
-
-                case "REJECT":
-                case "REJECTED":
+                if (status === "CL" || status === "RT") {
                     return "Error";
+                }
 
-               
-                case "RETURN":
-                case "RETURNED":
+                if (status === "AP") {
+                    return "Success";
+                }
+                if (status === "DR" || status === "IP" || status === "D") {
                     return "Warning";
+                }
 
-                default:
-                    return "Information";
             }
         },
-
         formatHistoryDateTime: function (oDate, oTime) {
 
             if (!oDate || !oTime) {

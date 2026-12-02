@@ -64,7 +64,7 @@ sap.ui.define([
 				var oViewModel = this.getModel("viewModel");
 
 				var aFilters = [
-					new Filter("Tarrif_id", FilterOperator.EQ, ""),
+					new Filter("Tarrif_id", FilterOperator.EQ, this._TariffID),
 					new Filter("Form_id", FilterOperator.EQ, this._FormID),
 					new Filter("Plant", FilterOperator.EQ, this._Plant),
 					new Filter("Fisical_Year", FilterOperator.EQ, this._FiscalYear),
@@ -269,31 +269,31 @@ sap.ui.define([
 
 				var aPayload = this.getPayload("Draft");
 
-				messenger.confirm( oResourceBundle.getText("CONFIRM_TITLE"), this.getText("confirmationMsgDraftF2", this._FiscalYear), "Confirm", null, function () {
+				messenger.confirm(oResourceBundle.getText("CONFIRM_TITLE"), this.getText("confirmationMsgDraftF2", this._FiscalYear), "Confirm", null, function () {
 
-						BusyIndicator.show(0);
-						console.log("Form 2 Draft Payload:", aPayload);
+					BusyIndicator.show(0);
+					console.log("Form 2 Draft Payload:", aPayload);
 
-						oModel.create("/Form2_HeaderSet", aPayload, {
-							success: function () {
-								this.fileUploadwithTable();
-								BusyIndicator.hide();
+					oModel.create("/Form2_HeaderSet", aPayload, {
+						success: function () {
+							this.fileUploadwithTable();
+							BusyIndicator.hide();
 
-								messenger.success(this.getText("form2DraftSuccess", this._FiscalYear), function () {
+							messenger.success(this.getText("form2DraftSuccess", this._FiscalYear), function () {
 
-									this.getRouter().navTo("RouteDetail", { tariffId: this._TariffID }, {}, true);
+								this.getRouter().navTo("RouteDetail", { tariffId: this._TariffID }, {}, true);
 
-								}.bind(this));
-							}.bind(this),
+							}.bind(this));
+						}.bind(this),
 
-							error: function (oError) {
+						error: function (oError) {
 
-								BusyIndicator.hide();
-								messenger.error(JSON.parse(oError.responseText).error.message.value);
+							BusyIndicator.hide();
+							messenger.error(JSON.parse(oError.responseText).error.message.value);
 
-							}.bind(this)
-						});
-					}.bind(this)
+						}.bind(this)
+					});
+				}.bind(this)
 				);
 			},
 
@@ -841,6 +841,24 @@ sap.ui.define([
 					}
 
 				}.bind(this));
+			},
+
+			onDownloadAdobeForm: function () {
+
+				this.openAdobeForm({
+					Formid: this._FormID,
+					dateh: "",
+					location: "",
+					flagyn: "",
+					date: "",
+					srno: "",
+					reqno: "",
+					Fisical_Year: this._FiscalYear,
+					Plant: this._Plant,
+					Tarrif_id: this._TariffID,
+					Filename: ""
+				});
+
 			},
 
 

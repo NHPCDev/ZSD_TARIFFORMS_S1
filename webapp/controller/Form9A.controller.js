@@ -398,6 +398,12 @@ sap.ui.define([
 		getPayload: function (sStatus) {
 			const oViewModel = this.getModel("viewModel");
 			const aForm9AData = oViewModel.getProperty("/catalog/Form9A") || [];
+			// added by rudra-------------
+			const sGenerating_Station = oViewModel.getProperty("/Header/Generating_Station");
+			const dCod = oViewModel.getProperty("/Header/Cod");
+			const sCompany = oViewModel.getProperty("/Header/Company");
+			const sPlant = oViewModel.getProperty("/Header/Plant");
+			//---------------------
 			const sFiscalYear = this._FiscalYear;
 			const sTariffID = this._TariffID;
 			const aParents = [];
@@ -433,7 +439,11 @@ sap.ui.define([
 				Text: "",
 				Status: sStatus,
 				Form_id: "9A",
-				Form9Ahead_9AItem: aParents
+				Form9Ahead_9AItem: aParents,
+				Cod: dCod,
+				Generating_Station: sGenerating_Station,
+				Company:sCompany,
+				Plant:sPlant
 			};
 		},
 		validateItems: function () {
@@ -1296,7 +1306,7 @@ sap.ui.define([
 				srno: "",
 				reqno: "",
 				Fisical_Year: this._FiscalYear,
-				Plant: this._Plant,
+				Plant: this.getModel("viewModel").getProperty("/Header/Plant"),
 				Tarrif_id: this._TariffID,
 				Filename: ""
 			});

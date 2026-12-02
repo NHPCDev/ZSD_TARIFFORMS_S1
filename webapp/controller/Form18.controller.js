@@ -680,7 +680,25 @@ sap.ui.define([
 					sValue = aParts[0] + "." + aParts.slice(1).join("");
 				}
 				oInput.setValue(sValue);
-			}
+			},
+
+			onDownloadAdobeForm: function () {
+
+				this.openAdobeForm({
+					Formid: this._FormID,
+					dateh: "",
+					location: "",
+					flagyn: "",
+					date: "",
+					srno: "",
+					reqno: "",
+					Fisical_Year: this._FiscalYear,
+					Plant: this._Plant,
+					Tarrif_id: this._TariffID,
+					Filename: ""
+				});
+
+			},
 
 		}
 	);
