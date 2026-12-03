@@ -174,6 +174,7 @@ sap.ui.define([
 							})
 						});
 					});
+					oViewModel.setProperty("/StatusText","New");
 					oViewModel.setProperty("/catalog/Form9A", sItems);
 				}.bind(this),
 				error: function (oError) {
