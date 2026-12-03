@@ -29,7 +29,7 @@
                     icon="sap-icon://download"
                     type="Reject"
                     press="onDownloadTemplate"
-                    visible="{= ${viewModel>/Status} !== 'Submitted' }"
+                    visible="{= ${viewModel>/Status} !== 'S' }"
                 />
                 <u:FileUploader
                     id="fileUploader9A"
@@ -40,7 +40,7 @@
                     icon="sap-icon://upload"
                     iconFirst="true"
                     change="onFileChange"
-                    visible="{= ${viewModel>/Status} !== 'Submitted' }"
+                    visible="{= ${viewModel>/Status} !== 'S' }"
                     style="Accept"
                     buttonText="{i18n>uploadBtnText}"
                 ></u:FileUploader>
@@ -49,14 +49,14 @@
                     icon="sap-icon://add"
                     type="Accept"
                     press=".onForm9AAdd"
-                    visible="{= ${viewModel>/Status} !== 'Submitted' }"
+                    visible="{= ${viewModel>/Status} !== 'S' }"
                 />
                 <m:Button
                     text="{i18n>deleteChild}"
                     icon="sap-icon://delete"
                     type="Reject"
                     press=".onForm9ADelete"
-                    visible="{= ${viewModel>/Status} !== 'Submitted' }"
+                    visible="{= ${viewModel>/Status} !== 'S' }"
                 />
             </m:OverflowToolbar>
         </extension>

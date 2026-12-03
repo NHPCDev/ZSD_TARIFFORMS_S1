@@ -44,7 +44,7 @@ sap.ui.define([
 			let [sStartYear, sEndYear] = sTariffPeriod.split("-");
 			let sPrevTariffPeriod = `${Number(sStartYear) - 5}-${sStartYear}`;
 			this._prevTariffPeriod = sPrevTariffPeriod;
-			if (sStatus === "NEW") {
+			if (sStatus === "N") {
 				const oForm9AData = {
 					catalog: {
 						Form9A: []
@@ -58,7 +58,7 @@ sap.ui.define([
 				this._loadSavedForm9AData(sTariffStage, sSelectedYear);
 				oViewModel.setProperty(
 					"/canEdit",
-					sStatus !== "Submitted"
+					sStatus !== "S"
 				);
 			}
 		},
@@ -128,6 +128,7 @@ sap.ui.define([
 							IsTotal: oBackendParent.IsTotal
 						});
 					}.bind(this));
+					oViewModel.setProperty("/StatusText",oData.results[0].Stat_txt);
 					oViewModel.setProperty("/catalog/Form9A", aForm9A);
 				}.bind(this),
 				error: function (oError) {
@@ -343,7 +344,7 @@ sap.ui.define([
 			let sFiscalYear = this._FiscalYear;
 			let sTariffID = this._TariffID;
 			let oResourceBundle = this.getResourceBundle();
-			let aPayload = this.getPayload("Draft");
+			let aPayload = this.getPayload("D");
 			let sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 			let sText = oResourceBundle.getText("CONFIRM_TEXT_DRAFT_REQUEST_9A", sFiscalYear);
 			messenger.confirm(sTitle, sText, "Confirm", null, function () {
@@ -374,7 +375,7 @@ sap.ui.define([
 			if (!isValid) {
 				return;
 			}
-			let aPayload = this.getPayload("Submitted");
+			let aPayload = this.getPayload("S");
 			let sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 			let sText = oResourceBundle.getText("CONFIRM_TEXT_FINAL_REQUEST_9A", sFiscalYear);
 			messenger.confirm(sTitle, sText, "Confirm", null, function () {

@@ -77,7 +77,7 @@
                 />
                 <Input
                     id="plantStatusInputBase"
-                    value="{viewModel>Status}"
+                    value="{viewModel>Stat_txt}"
                     editable="false"
                 />
 

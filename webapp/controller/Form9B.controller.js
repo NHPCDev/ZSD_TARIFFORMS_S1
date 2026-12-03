@@ -38,7 +38,7 @@ sap.ui.define([
 			let sPrevTariffPeriod = `${Number(sStartYear) - 5}-${sStartYear}`;
 			this._prevTariffPeriod = sPrevTariffPeriod;
 			this.getAttachments();
-			if (sStatus === "NEW") {
+			if (sStatus === "N") {
 				const oForm9BData = {
 					catalog: {
 						Form9B: []
@@ -52,7 +52,7 @@ sap.ui.define([
 				this._loadSavedForm9BData(sTariffStage, sSelectedYear);
 				oViewModel.setProperty(
 					"/canEdit",
-					sStatus !== "Submitted"
+					sStatus !== "S"
 				);
 			}
 		},
@@ -122,6 +122,7 @@ sap.ui.define([
 							IsTotal: oBackendParent.IsTotal
 						});
 					}.bind(this));
+					oViewModel.setProperty("/StatusText",oData.results[0].Stat_txt)
 					oViewModel.setProperty("/catalog/Form9B", aForm9B);
 				}.bind(this),
 				error: function (oError) {
@@ -167,8 +168,8 @@ sap.ui.define([
 							})
 						});
 					});
-					debugger;
 					oViewModel.setProperty("/catalog/Form9B", sItems);
+					oViewModel.setProperty("/StatusText","New");
 				}.bind(this),
 				error: function (oError) {
 					console.error("Error loading EquipmentSet:", oError);
@@ -338,7 +339,7 @@ sap.ui.define([
 			let sFiscalYear = this._FiscalYear;
 			let sTariffID = this._TariffID;
 			let oResourceBundle = this.getResourceBundle();
-			let aPayload = this.getPayload("Draft");
+			let aPayload = this.getPayload("D");
 			let sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 			let sText = oResourceBundle.getText("CONFIRM_TEXT_DRAFT_REQUEST_9B", sFiscalYear);
 			messenger.confirm(sTitle, sText, "Confirm", null, function () {
@@ -368,7 +369,7 @@ sap.ui.define([
 			if (!isValid) {
 				return;
 			}
-			let aPayload = this.getPayload("Submitted");
+			let aPayload = this.getPayload("S");
 			let sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 			let sText = oResourceBundle.getText("CONFIRM_TEXT_FINAL_REQUEST_9B", sFiscalYear);
 			messenger.confirm(sTitle, sText, "Confirm", null, function () {
