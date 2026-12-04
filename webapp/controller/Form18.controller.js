@@ -63,6 +63,8 @@ sap.ui.define([
 			_loadInitialForm18Data: function () {
 				var oModel = this.getModel();
 				var oViewModel = this.getModel("viewModel");
+				let oHeader = oViewModel.getProperty("/Header");
+				let sProfit_center = oHeader.Profit_Center;
 
 				var aFilters = [
 					new Filter("Tarrif_id", FilterOperator.EQ, ""),
@@ -70,6 +72,7 @@ sap.ui.define([
 					new Filter("Plant", FilterOperator.EQ, this._Plant),
 					new Filter("Flag", FilterOperator.EQ, ""),
 					new Filter("Fisical_Year", FilterOperator.EQ, this._FiscalYear),
+					new Filter("Profit_center", FilterOperator.EQ, sProfit_center),
 				];
 
 				BusyIndicator.show(0);
@@ -115,12 +118,15 @@ sap.ui.define([
 			_loadSavedForm18Data: function () {
 				var oModel = this.getModel();
 				var oViewModel = this.getModel("viewModel");
+				let oHeader = oViewModel.getProperty("/Header");
+				let sProfit_center = oHeader.Profit_Center;
 				var aFilters = [
 					new Filter("Tarrif_id", FilterOperator.EQ, this._TariffID),
 					new Filter("Form_id", FilterOperator.EQ, this._FormID),
 					new Filter("Plant", FilterOperator.EQ, this._Plant),
 					new Filter("Flag", FilterOperator.EQ, "X"),
 					new Filter("Fisical_Year", FilterOperator.EQ, this._FiscalYear),
+					new Filter("Profit_center", FilterOperator.EQ, sProfit_center)
 				];
 				BusyIndicator.show(0);
 				oModel.read("/Form18HeaderSet", {
