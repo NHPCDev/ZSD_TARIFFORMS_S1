@@ -38,7 +38,7 @@ sap.ui.define([
 			sTariffPeriod = sTariffPeriod.replace("CERC_", "");
 			let sTariffStage = oViewModel.getProperty("/Header/Tariff_Stage");
 			this.getAttachments();
-			if (sStatus === "NEW") {
+			if (sStatus === "N") {
 				const oForm5Data = {
 					catalog: {
 						Form5: []
@@ -52,7 +52,7 @@ sap.ui.define([
 				this._loadSavedForm5Data(sTariffStage);
 				oViewModel.setProperty(
 					"/canEdit",
-					sStatus !== "Submitted"
+					sStatus !== "S"
 				);
 			}
 		},
@@ -96,6 +96,8 @@ sap.ui.define([
 					if (!aBackendHeaders.length) {
 						return;
 					}
+					oViewModel.setProperty("/Form5Header", oData.results[0]);
+
 					const oBackendHeader = aBackendHeaders[0];
 					const aBackendParents =
 						oBackendHeader.Form5head_item &&
@@ -179,6 +181,8 @@ sap.ui.define([
 					if (!aBackendHeaders.length) {
 						return;
 					}
+					oViewModel.setProperty("/Form5Header", oData.results[0])
+
 					const oBackendHeader = aBackendHeaders[0];
 					const aBackendParents =
 						oBackendHeader.Form5head_item &&
@@ -244,7 +248,7 @@ sap.ui.define([
 			let sTariffPeriod = oViewModel.getProperty("/Header/Tariff_Period");
 			sTariffPeriod = sTariffPeriod.replace("CERC_", "");
 			let oResourceBundle = this.getResourceBundle();
-			let aPayload = this.getPayload("Draft");
+			let aPayload = this.getPayload("D");
 			let sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 			let sText = oResourceBundle.getText("CONFIRM_TEXT_DRAFT_REQUEST_5", sTariffPeriod);
 			messenger.confirm(sTitle, sText, "Confirm", null, function () {
@@ -277,7 +281,7 @@ sap.ui.define([
 			if (!isValid) {
 				return;
 			}
-			let aPayload = this.getPayload("Submitted");
+			let aPayload = this.getPayload("S");
 			let sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 			let sText = oResourceBundle.getText("CONFIRM_TEXT_FINAL_REQUEST_5", sTariffPeriod);
 			messenger.confirm(sTitle, sText, "Confirm", null, function () {

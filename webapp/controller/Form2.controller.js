@@ -128,7 +128,6 @@ sap.ui.define([
 							Items: aItems
 						});
 
-						console.log("Initial Form 2 header:", oHeader);
 
 					}.bind(this),
 
@@ -209,7 +208,6 @@ sap.ui.define([
 							Items: aItems
 						});
 
-						console.log("Saved Form 2 header:", oHeader);
 					}.bind(this),
 
 					error: function (oError) {
@@ -275,7 +273,7 @@ sap.ui.define([
 				messenger.confirm(oResourceBundle.getText("CONFIRM_TITLE"), this.getText("confirmationMsgDraftF2", this._FiscalYear), "Confirm", null, function () {
 
 					BusyIndicator.show(0);
-					console.log("Form 2 Draft Payload:", aPayload);
+					// console.log("Form 2 Draft Payload:", aPayload);
 
 					oModel.create("/Form2_HeaderSet", aPayload, {
 						success: function () {
@@ -309,7 +307,6 @@ sap.ui.define([
 				messenger.confirm(oResourceBundle.getText("CONFIRM_TITLE"), this.getText("confirmationMsgSubmitF2", this._FiscalYear), "Confirm", null, function () {
 					BusyIndicator.show(0);
 
-					console.log("Form 2 Submit Payload:", aPayload);
 
 					oModel.create("/Form2_HeaderSet", aPayload, {
 						success: function () {
@@ -774,7 +771,6 @@ sap.ui.define([
 				}.bind(this));
 			},
 			deleteAttachment: function (objectAtt) {
-				console.log("Deleting attachment:", objectAtt);
 
 				var oResourceBundle = this.getResourceBundle(),
 					oModel = this.getModel();

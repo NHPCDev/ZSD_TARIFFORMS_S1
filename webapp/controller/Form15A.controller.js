@@ -146,7 +146,6 @@ sap.ui.define([
 					success: function (oData) {
 						BusyIndicator.hide();
 						var aResults = oData.results || [];
-						console.log("Loaded Form15A data:", aResults);
 
 						if (!aResults.length) {
 							return;
@@ -201,7 +200,6 @@ sap.ui.define([
 				messenger.confirm(oResourceBundle.getText("CONFIRM_TITLE"), this.getText("confirmationMsgDraft", this._FiscalYear), "Confirm", null, function () {
 
 					BusyIndicator.show(0);
-					console.log("Payload for draft save 15A:", aPayload);
 
 					oModel.create("/Form15BHeadSet", aPayload, {
 
@@ -691,7 +689,6 @@ sap.ui.define([
 				}.bind(this));
 			},
 			deleteAttachment: function (objectAtt) {
-				console.log("Deleting attachment:", objectAtt);
 
 				var oResourceBundle = this.getResourceBundle(),
 					oModel = this.getModel();

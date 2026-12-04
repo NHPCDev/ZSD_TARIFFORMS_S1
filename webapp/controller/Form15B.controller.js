@@ -690,7 +690,6 @@ sap.ui.define([
 				}.bind(this));
 			},
 			deleteAttachment: function (objectAtt) {
-				console.log("Deleting attachment:", objectAtt);
 
 				var oResourceBundle = this.getResourceBundle(),
 					oModel = this.getModel();

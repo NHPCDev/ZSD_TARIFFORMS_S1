@@ -51,9 +51,9 @@ sap.ui.define([
 
 				this.getAttachments();
 
-				oViewModel.setProperty("/canEdit", sStatus !== "Submitted");
+				oViewModel.setProperty("/canEdit", sStatus !== "S");
 
-				if (sStatus === "NEW") {
+				if (sStatus === "N") {
 					this._loadInitialForm18Data();
 				} else {
 					this._loadSavedForm18Data();
@@ -84,6 +84,9 @@ sap.ui.define([
 						BusyIndicator.hide();
 
 						var aResults = oData.results || [];
+
+						oViewModel.setProperty("/Form18Header", aResults[0] || {});
+						// console.log("Form18Header:", aResults[0]);
 
 						if (!aResults.length) {
 							oViewModel.setProperty("/Form18", []);
@@ -128,6 +131,7 @@ sap.ui.define([
 					success: function (oData) {
 						BusyIndicator.hide();
 						var aResults = oData.results || [];
+						oViewModel.setProperty("/Form18Header", aResults[0] || {});
 
 						if (!aResults.length) {
 							return;
@@ -202,7 +206,7 @@ sap.ui.define([
 				// }
 				const oModel = this.getModel();
 				const oResourceBundle = this.getResourceBundle();
-				const aPayload = this.getPayload("Submitted");
+				const aPayload = this.getPayload("S");
 				messenger.confirm(oResourceBundle.getText("CONFIRM_TITLE"), this.getText("CONFIRM_TEXT_FINAL_REQUEST_18", this._FiscalYear), "Confirm", null, function () {
 					BusyIndicator.show(0);
 					oModel.create("/Form18HeaderSet", aPayload, {
@@ -239,6 +243,7 @@ sap.ui.define([
 				var oViewModel = this.getModel("viewModel");
 				var oForm18 = oViewModel.getProperty("/Form18") || {};
 				let oHeader = oViewModel.getProperty("/Header");
+				let sProfit_center = oHeader.Profit_Center;
 				let oFisicalYear = this._FiscalYear;
 				var aItems = oForm18 || [];
 
@@ -261,6 +266,7 @@ sap.ui.define([
 				return {
 					Tarrif_id: this._TariffID,
 					Plant: oHeader.Plant,
+					Profit_center: sProfit_center,
 					Form_id: this._FormID,
 					Company: oForm18.Company,
 					Remarks: oForm18.Remarks,
@@ -597,7 +603,7 @@ sap.ui.define([
 				}.bind(this));
 			},
 			deleteAttachment: function (objectAtt) {
-				console.log("Deleting attachment:", objectAtt);
+				// console.log("Deleting attachment:", objectAtt);
 
 				var oResourceBundle = this.getResourceBundle(),
 					oModel = this.getModel();

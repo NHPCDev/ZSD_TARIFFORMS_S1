@@ -44,7 +44,7 @@ sap.ui.define([
 			let sTariffStage = oViewModel.getProperty("/Header/Tariff_Stage");
 			this.resetValueStates();
 			this.getAttachments();
-			if (sStatus === "NEW") {
+			if (sStatus === "N") {
 				const oForm3Data = {
 					catalog: {
 						Form3: []
@@ -58,7 +58,7 @@ sap.ui.define([
 				this._loadSavedForm3Data(sTariffStage);
 				oViewModel.setProperty(
 					"/canEdit",
-					sStatus !== "Submitted"
+					sStatus !== "S"
 				);
 			}
 		},
@@ -356,7 +356,7 @@ sap.ui.define([
 			let sTariffPeriod = oViewModel.getProperty("/Header/Tariff_Period");
 			sTariffPeriod = sTariffPeriod.replace("CERC_", "");
 			let oResourceBundle = this.getResourceBundle();
-			let aPayload = this.getPayload("Draft");
+			let aPayload = this.getPayload("D");
 			let sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 			let sText = oResourceBundle.getText("CONFIRM_TEXT_DRAFT_REQUEST_3", sTariffPeriod);
 			messenger.confirm(sTitle, sText, "Confirm", null, function () {
@@ -390,7 +390,7 @@ sap.ui.define([
 				messenger.error(oResourceBundle.getText("fillAllFieldsErrorMsg"));
 				return;
 			}
-			let aPayload = this.getPayload("Submitted");
+			let aPayload = this.getPayload("S");
 			let sTitle = oResourceBundle.getText("CONFIRM_TITLE");
 			let sText = oResourceBundle.getText("CONFIRM_TEXT_FINAL_REQUEST_3", sTariffPeriod);
 			messenger.confirm(sTitle, sText, "Confirm", null, function () {
@@ -850,7 +850,6 @@ sap.ui.define([
 			}.bind(this));
 		},
 		deleteAttachment: function (objectAtt) {
-			console.log("Deleting attachment:", objectAtt);
 
 			var oResourceBundle = this.getResourceBundle(),
 				oModel = this.getModel();

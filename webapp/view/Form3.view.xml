@@ -38,13 +38,13 @@
                                                 />
                                                 <ObjectStatus
                                                     title="{i18n>status}"
-                                                    text="{viewModel>/Header/Status}"
+                                                    text="{viewModel>/Header/Stat_txt}"
                                                     class="sapMObjectStatusMedium statusBoldText sapUiSmallMarginBegin"
                                                     state="{path:'viewModel>/Header/Status',formatter:'.formatter.formatStatusState'}"
                                                 />
                                                 <ObjectStatus
                                                     title="{i18n>formStatus}"
-                                                    text="{viewModel>/Status}"
+                                                    text="{viewModel>/formDetails/Stat_txt}"
                                                     class="sapMObjectStatusMedium statusBoldText sapUiSmallMarginBegin"
                                                     state="{path:'viewModel>/Status',formatter:'.formatter.formatStatusState'}"
                                                 />
@@ -76,13 +76,13 @@
                                                 />
                                                 <ObjectStatus
                                                     title="{i18n>status}"
-                                                    text="{viewModel>/Header/Status}"
+                                                    text="{viewModel>/Header/Stat_txt}"
                                                     class="sapMObjectStatusMedium statusBoldText sapUiSmallMarginBegin"
                                                     state="{path:'viewModel>/Header/Status',formatter:'.formatter.formatStatusState'}"
                                                 />
                                                 <ObjectStatus
                                                     title="{i18n>formStatus}"
-                                                    text="{viewModel>/Status}"
+                                                    text="{viewModel>/formDetails/Stat_txt}"
                                                     class="sapMObjectStatusMedium statusBoldText sapUiSmallMarginBegin"
                                                     state="{path:'viewModel>/Status',formatter:'.formatter.formatStatusState'}"
                                                 />
@@ -97,7 +97,7 @@
                                         icon="sap-icon://pdf-reader"
                                         type="Attention"
                                         press="onDownloadAdobeForm"
-                                        visible="{= ${viewModel>/Status} !== 'NEW' }"
+                                        visible="{= ${viewModel>/Status} !== 'N' }"
                                     />
                                 </uxap:actions>
                             </uxap:ObjectPageDynamicHeaderTitle>
@@ -375,14 +375,14 @@
                             type="Critical"
                             press="handleSaveBtnPress"
                             icon="sap-icon://save"
-                            visible="{= ${viewModel>/Status} !== 'Submitted' }"
+                            visible="{= ${viewModel>/Status} !== 'S' }"
                         />
                         <Button
                             text="{i18n>submitBtnText}"
                             type="Success"
                             press="handleSubmitBtnPress"
                             icon="sap-icon://create"
-                            visible="{= ${viewModel>/Status} !== 'Submitted' }"
+                            visible="{= ${viewModel>/Status} !== 'S' }"
                         />
                     </OverflowToolbar>
                 </footer>

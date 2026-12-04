@@ -141,7 +141,7 @@ sap.ui.define([
         // },
         formatStatusState: function (status) {
             if (status) {
-                if (status === "N" || status === "SU" || status === "S") {
+                if (status === "N") {
                     return "Information";
                 }
 
@@ -149,7 +149,7 @@ sap.ui.define([
                     return "Error";
                 }
 
-                if (status === "AP") {
+                if (status === "AP" || status === "SU" || status === "S") {
                     return "Success";
                 }
                 if (status === "DR" || status === "IP" || status === "D") {

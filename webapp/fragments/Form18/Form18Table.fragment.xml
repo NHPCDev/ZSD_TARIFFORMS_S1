@@ -32,9 +32,9 @@
                 <cells>
                     <Text text="{viewModel>particulars}" />
                     <Text text="{viewModel>year}" />
-                    <Input value="{viewModel>unitRate}" liveChange="onNumberChange" editable="{= ${viewModel>/Status} !== 'Submitted' }"/>
-                    <Input value="{viewModel>noOfUnits}" liveChange="onNumberChange"  editable="{= ${viewModel>/Status} !== 'Submitted' }"/>
-                    <Input value="{viewModel>amountClaimed}" liveChange="onNumberChange" editable="{= ${viewModel>/Status} !== 'Submitted' }"/>
+                    <Input value="{viewModel>unitRate}" liveChange="onNumberChange" editable="{= ${viewModel>/Status} !== 'S' }"/>
+                    <Input value="{viewModel>noOfUnits}" liveChange="onNumberChange"  editable="{= ${viewModel>/Status} !== 'S' }"/>
+                    <Input value="{viewModel>amountClaimed}" liveChange="onNumberChange" editable="{= ${viewModel>/Status} !== 'S' }"/>
                 </cells>
             </ColumnListItem>
         </items>
